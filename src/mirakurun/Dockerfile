@@ -1,14 +1,11 @@
 # syntax=docker/dockerfile:1
 # check=error=true
 
-FROM chinachu/mirakurun:3.8.0
+FROM chinachu/mirakurun:4.3.0
 
 ARG DEPENDENCIES="git build-essential libtool autoconf automake cmake"
 RUN <<EOF
     set -eux
-    sed -i 's/deb.debian.org/archive.debian.org/g' /etc/apt/sources.list
-    sed -i 's/security.debian.org/archive.debian.org/g' /etc/apt/sources.list
-    sed -i '/buster-updates/d' /etc/apt/sources.list
     apt-get update
     apt-get install -y ${DEPENDENCIES} pkg-config libpcsclite-dev
     # Install recpt1
