@@ -3,9 +3,15 @@ name: Build check Docker images
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   changes:
     runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
       epgstation: ${{ steps.filter.outputs.epgstation }}
       mirakurun: ${{ steps.filter.outputs.mirakurun }}
@@ -43,6 +49,7 @@ jobs:
       - mirakurun
     if: always()
     runs-on: ubuntu-slim
+    permissions: {}
     steps:
       - name: Check build results
         env:
